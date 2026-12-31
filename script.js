@@ -1,14 +1,10 @@
-/* Sarajevske pite Boske: demo. Čist JavaScript, bez biblioteka.
-   Podaci iz forme se nigde ne šalju i ne čuvaju. */
-
-/* ---------- Podešavanja koja se lako menjaju ---------- */
-const BESPLATNA_DOSTAVA_KG = 3;   // od koliko kg pita je dostava besplatna
-const POPUST_KG = 5;              // od koliko kg pita važi popust
-const POPUST_PROCENAT = 10;       // popust u procentima, samo na pite koje se mere na kg
-const OTVARA_H = 6;               // početak radnog vremena
-const ZATVARA_H = 14;             // kraj radnog vremena
-const KORAK_KG = 0.5;             // korak za pite u porudžbini
-const KORAK_TERMINA_MIN = 30;     // razmak između ponuđenih termina
+const BESPLATNA_DOSTAVA_KG = 3;
+const POPUST_KG = 5;
+const POPUST_PROCENAT = 10;
+const OTVARA_H = 6;
+const ZATVARA_H = 14;
+const KORAK_KG = 0.5;
+const KORAK_TERMINA_MIN = 30;
 const TELEFON = '+381611331155';
 const ZONA = 'Europe/Belgrade';
 
@@ -19,13 +15,11 @@ const ZONA = 'Europe/Belgrade';
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const mirno = matchMedia('(prefers-reduced-motion: reduce)');
 
-  /* ---------- Formatiranje ---------- */
   const rsd = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ' RSD';
   const broj = n => String(n).replace('.', ',');
   const kolicina = (n, jedinica) => broj(n) + (jedinica === 'kg' ? ' kg' : ' kom.');
   const dvoc = n => String(n).padStart(2, '0');
 
-  /* ---------- Vreme u Kragujevcu, bez obzira na zonu posetioca ---------- */
   function sada() {
     const d = {};
     new Intl.DateTimeFormat('en-CA', {
@@ -35,19 +29,16 @@ const ZONA = 'Europe/Belgrade';
     const datum = `${d.year}-${d.month}-${d.day}`;
     return { datum, dan: danUNedelji(datum), minuti: Number(d.hour) * 60 + Number(d.minute) };
   }
-  function danUNedelji(iso) {           // 0 = nedelja, 6 = subota
+  function danUNedelji(iso) {
     return new Date(iso + 'T12:00:00Z').getUTCDay();
   }
 
-  /* ---------- Placeholder kada slika ne postoji ---------- */
   function placeholder(okvir) {
     if (okvir.classList.contains('nema-sliku')) return;
     okvir.classList.add('nema-sliku');
     const p = document.createElement('div');
     p.className = 'zamena';
-    p.innerHTML = '<svg aria-hidden="true"><use href="#spirala"/></svg><p><strong></strong><span></span></p>';
-    $('strong', p).textContent = (okvir.dataset.folder || 'img') + '/' + okvir.dataset.fajl;
-    $('span', p).textContent = okvir.dataset.dim + ' px';
+    p.innerHTML = '<svg aria-hidden="true"><use href="#spirala"/></svg>';
     okvir.append(p);
   }
   $$('.slika').forEach(okvir => {
@@ -56,7 +47,6 @@ const ZONA = 'Europe/Belgrade';
     if (img.complete && img.naturalWidth === 0 && img.currentSrc) placeholder(okvir);
   });
 
-  /* ---------- Snimci: pušta ih posetilac, jedan po jedan ---------- */
   const snimci = $$('.snimak video');
   snimci.forEach(v => {
     const okvir = v.parentElement;
@@ -70,7 +60,7 @@ const ZONA = 'Europe/Belgrade';
     dugme.addEventListener('click', () => { v.controls = true; dugme.hidden = true; v.currentTime = 0; v.play(); v.focus(); });
     v.addEventListener('play', () => snimci.forEach(d => { if (d !== v) d.pause(); }));
 
-    const nema = () => {                // fajl još nije dodat: placeholder sa linkom ka Reelsu
+    const nema = () => {
       if (okvir.classList.contains('nema-sliku')) return;
       placeholder(okvir);
       v.hidden = true;
@@ -85,7 +75,6 @@ const ZONA = 'Europe/Belgrade';
     if (v.error || v.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) nema();
   });
 
-  /* ---------- Header i meni ---------- */
   const zaglavlje = $('#zaglavlje');
   const hamburger = $('.hamburger');
   const meni = $('#meni');
@@ -106,7 +95,6 @@ const ZONA = 'Europe/Belgrade';
   });
   matchMedia('(min-width: 1000px)').addEventListener('change', () => postaviMeni(false));
 
-  /* ---------- Strana „u izradi“ ---------- */
   const naslovIzrade = $('#izrada-naslov');
   if (naslovIzrade) {
     const naslovi = {
@@ -124,7 +112,6 @@ const ZONA = 'Europe/Belgrade';
     }
   }
 
-  /* ---------- Skrol: header, parallax ---------- */
   const paralaksa = $('[data-paralaksa]');
   const hero = $('#hero');
 
@@ -147,7 +134,6 @@ const ZONA = 'Europe/Belgrade';
   mirno.addEventListener('change', zakaziSkrol);
   naSkrol();
 
-  /* ---------- Ulazak elemenata ---------- */
   function kadUdje(elementi, radnja, prag = 0.15) {
     const io = new IntersectionObserver(unosi => unosi.forEach(u => {
       if (u.isIntersecting) { io.unobserve(u.target); radnja(u.target); }
@@ -156,7 +142,6 @@ const ZONA = 'Europe/Belgrade';
   }
   kadUdje($$('.stavke'), el => el.classList.add('je-usao'));
 
-  /* ---------- Brojač ---------- */
   if (!mirno.matches) {
     const brojevi = $$('[data-broj]');
     brojevi.forEach(el => {
@@ -179,10 +164,8 @@ const ZONA = 'Europe/Belgrade';
     }, 0.6);
   }
 
-  /* ---------- Sve ispod postoji samo na početnoj ---------- */
   if (!hero) return;
 
-  /* ---------- Otvoreno / zatvoreno ---------- */
   const status = $('#status');
   function osveziStatus() {
     const { dan, minuti } = sada();
@@ -198,7 +181,6 @@ const ZONA = 'Europe/Belgrade';
   osveziStatus();
   setInterval(osveziStatus, 30000);
 
-  /* ---------- Brašno u hero delu ---------- */
   (() => {
     const platno = $('#brasno'), c = platno.getContext('2d');
     let cestice = [], w = 0, h = 0, okvir = 0, uEkranu = false, prosli = 0;
@@ -240,7 +222,6 @@ const ZONA = 'Europe/Belgrade';
     mirno.addEventListener('change', uskladi);
   })();
 
-  /* ---------- Tabovi ---------- */
   const tabovi = $$('.tab');
   function izaberiTab(tab, fokus) {
     tabovi.forEach(t => {
@@ -263,14 +244,12 @@ const ZONA = 'Europe/Belgrade';
     });
   });
 
-  /* ---------- Porudžbina ---------- */
-  // Proizvodi i cene se čitaju sa dugmadi za filove u HTML-u.
   const proizvodi = new Map($$('.fil').map(el => [el.dataset.id, {
     id: el.dataset.id, naziv: el.dataset.naziv, jedinica: el.dataset.jedinica, boja: el.dataset.boja,
     cena: Number($('data', el).value), el
   }]));
-  const korpa = new Map();              // id -> količina
-  const redovi = new Map();             // id -> <li> u računu
+  const korpa = new Map();
+  const redovi = new Map();
   const korak = p => (p.jedinica === 'kg' ? KORAK_KG : 1);
   const najvise = p => (p.jedinica === 'kg' ? 100 : 999);
 
@@ -322,13 +301,11 @@ const ZONA = 'Europe/Belgrade';
       { duration: 400, easing: 'cubic-bezier(.22,1,.36,1)' }));
   }
 
-  /* ---------- Tepsija: spirala koja raste sa porudžbinom ----------
-     Puna tepsija je POPUST_KG. Svaki fil je jedan deo iste spirale, dug koliko i njegova kilaža. */
   const SVG = 'http://www.w3.org/2000/svg';
-  const DUZINA = 1000;                  // pathLength spirale, da se računa u promilima
+  const DUZINA = 1000;
   const put = $('#put');
-  const kore = new Map();               // id -> <g>
-  const MOZE_NAJVISE_KOMADA = 12;       // toliko se crta, ostatak je broj
+  const kore = new Map();
+  const MOZE_NAJVISE_KOMADA = 12;
 
   function svg(tag, atributi) {
     const e = document.createElementNS(SVG, tag);
@@ -368,17 +345,15 @@ const ZONA = 'Europe/Belgrade';
         kore.set(id, g);
         postaviKoru(g, od, 0);
         $('#kore').append(g);
-        g.getBoundingClientRect();      // da pregledač zapamti početak animacije
+        g.getBoundingClientRect();
       }
       postaviKoru(kore.get(id), od, kol * naKilo);
       od += kol * naKilo;
     });
     $('#prag3').classList.toggle('je-dostignut', kg >= BESPLATNA_DOSTAVA_KG);
     $('#prag5').classList.toggle('je-dostignut', kg >= POPUST_KG);
-    // Preko pune tepsije spirala se sabija, pa oznake više nisu na svom mestu.
     $('#oznake').style.opacity = kg > POPUST_KG ? 0 : 1;
 
-    // Kiflice i pita sa makom ređaju se pored tepsije.
     const pored = $('#komadi'), znakovi = [];
     let ukupno = 0;
     korpa.forEach((kol, id) => {
@@ -429,7 +404,6 @@ const ZONA = 'Europe/Belgrade';
     $('#racun-prazno').hidden = ima;
     if (ima) greska('korpa', '');
     $('[data-zbir-mini]').textContent = ima ? rsd(o.ukupno) : '';
-    // Kad u tepsiji nečega ima, „Poruči“ vodi pravo na račun i formu.
     $('[data-zbir-mini]').parentElement.setAttribute('href', ima ? '#porudzbina-list' : '#porudzbina');
 
     $('#prag-poruka').textContent =
@@ -449,10 +423,8 @@ const ZONA = 'Europe/Belgrade';
     $('#zbir-ukupno').textContent = rsd(o.ukupno);
   }
 
-  // Jedan dodir na fil: još 0,5 kg pite ili još jedan komad.
   proizvodi.forEach((p, id) => p.el.addEventListener('click', () => promeni(id, korak(p))));
 
-  /* ---------- Forma ---------- */
   const polja = forma.elements;
 
   function greska(ime, tekst) {
@@ -509,6 +481,9 @@ const ZONA = 'Europe/Belgrade';
   polja.datum.addEventListener('focus', uskladiTermine);
   polja.vreme.addEventListener('focus', uskladiTermine);
   polja.datum.addEventListener('change', () => { uskladiTermine(); proveri('datum'); });
+  polja.datum.addEventListener('blur', () => {
+    if (polja.datum.value && !proveri('datum')) polja.datum.value = '';
+  });
   polja.vreme.addEventListener('change', () => proveri('vreme'));
   ['ime', 'telefon', 'adresa'].forEach(ime => polja[ime].addEventListener('input', () => {
     if (!$('#greska-' + ime).hidden) proveri(ime);
@@ -523,7 +498,7 @@ const ZONA = 'Europe/Belgrade';
   }
 
   forma.addEventListener('submit', e => {
-    e.preventDefault();                 // demo: ništa se ne šalje
+    e.preventDefault();
     const korpaOk = greska('korpa', korpa.size ? '' : 'Dodajte bar jednu pitu ili kiflicu.');
     const lose = Object.keys(provere).filter(ime => !proveri(ime));
     if (!korpaOk) { $('#racun-naslov').focus(); return; }
@@ -563,7 +538,6 @@ const ZONA = 'Europe/Belgrade';
 
     const sms = ['Porudžbina za pekaru Boske', ...stavke.map(s => `${s.tekst}: ${s.iznos}`),
       ...podaci.map(([k, v]) => `${k}: ${v}`)].join('\n');
-    // Oblik „?&body=“ razumeju i Android i iPhone.
     $('#sms').href = `sms:${TELEFON}?&body=${encodeURIComponent(sms)}`;
 
     $('#porudzbina-list').hidden = true;
