@@ -108,6 +108,19 @@ html:not(.js) .samo-js { display: none; }
 .logo__veliko { font-size: 1.75rem; font-weight: 700; letter-spacing: -.01em; }
 .zaglavlje.je-manji .logo { transform: scale(.88); }
 
+.jezik {
+  position: relative; display: grid; grid-template-columns: 1fr 1fr; align-items: center; flex: none; width: 88px; height: 44px; padding: 0;
+  border: 1px solid var(--bronza); border-radius: 22px; background: rgb(20 16 13 / .72); color: var(--krem);
+}
+.jezik:hover { border-color: var(--zlatna); }
+.jezik:focus-visible { border-radius: 22px; }
+.jezik__pita { position: absolute; left: 2px; top: 2px; width: 38px; height: 38px; }
+.jezik__ime { position: relative; font-size: .875rem; font-weight: 700; line-height: 1; text-align: center; }
+html[lang="sr-Latn"] .jezik__ime:nth-of-type(1), html[lang="en"] .jezik__ime:nth-of-type(2) { color: var(--bordo); }
+html[lang="en"] .jezik__pita { transform: translateX(44px) rotate(360deg); }
+
+@media (max-width: 359px) { .zaglavlje__red { gap: 8px; } }
+
 .hamburger { position: relative; width: 48px; height: 48px; margin-right: -10px; border: 0; background: none; }
 .hamburger__linije, .hamburger__linije::before { position: absolute; left: 11px; width: 26px; height: 2px; background: currentColor; }
 .hamburger__linije { top: 19px; }
@@ -389,6 +402,8 @@ html:not(.js) .vrh { margin-top: 0; }
 
   .snimak__pusti svg { transition: transform .4s var(--kriva); }
   .snimak__pusti:hover svg { transform: scale(1.08); }
+  .jezik__pita { transition: transform .7s var(--kriva); }
+  .jezik__ime { transition: color .4s var(--kriva); }
   .strelica { transition: transform .4s var(--kriva); }
   .dugme:hover .strelica, .veza:hover .strelica { transform: translateX(4px); }
   .dugme:hover::after, .dugme:focus-visible::after { transform: translateX(110%); transition: transform .7s var(--kriva); }

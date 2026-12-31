@@ -7,6 +7,173 @@ const KORAK_KG = 0.5;
 const KORAK_TERMINA_MIN = 30;
 const TELEFON = '+381611331155';
 const ZONA = 'Europe/Belgrade';
+const NASLOV_SR = 'Pite koje krckaju do dna.';
+const NASLOV_EN = 'Pies that crunch to the last bite.';
+
+const PREVOD = {
+  'Preskoči na sadržaj': 'Skip to content',
+  'Demo predlog, nije zvaničan sajt': 'Demo proposal, not an official website',
+  'Početna': 'Home',
+  'Cenovnik': 'Price list',
+  'O nama': 'About us',
+  'Galerija': 'Gallery',
+  'Za slavlja': 'Celebrations',
+  'Kontakt': 'Contact',
+  'Pozovi': 'Call',
+  'Meni': 'Menu',
+  'Glavni meni': 'Main menu',
+  'Kore razvijamo ručno, filujemo na licu mesta i pečemo svako jutro. Janka Veselinovića 98, Kragujevac.': 'We stretch the pastry by hand, fill it on the spot and bake every morning. Janka Veselinovića 98, Kragujevac.',
+  'Poručite unapred': 'Order ahead',
+  'Pogledajte snimke': 'Watch the videos',
+  'sir': 'cheese',
+  'krompir': 'potato',
+  'juneće meso': 'beef',
+  'višnja': 'sour cherry',
+  'mak': 'poppy seed',
+  'sir i spanać': 'cheese and spinach',
+  'pečurke': 'mushroom',
+  'jabuka': 'apple',
+  'sir i suvo meso': 'cheese and cured meat',
+  'svež kupus': 'fresh cabbage',
+  'krem': 'cream',
+  'mleveno meso': 'minced meat',
+  'tikvica': 'courgette',
+  'Ponuda u brojkama': 'Our range in numbers',
+  'vrsta pita': 'kinds of pie',
+  'vrsta kiflica': 'kinds of crescent rolls',
+  'parčića u kilogramu pite': 'pieces in a kilo of pie',
+  'Od kore do tepsije': 'From pastry to pan',
+  'Prvo razvučemo koru, pa preko nje rasporedimo fil. Onda sve zamotamo i pravo u peć.': 'First we stretch the pastry and spread the filling over it. Then we roll it all up and it goes straight into the oven.',
+  'Šta ste dobili vidi se tek kad se pita preseče. Zato pustite snimak.': 'You only see what you’ve got once the pie is cut. So press play.',
+  'Još snimaka na Instagramu': 'More videos on Instagram',
+  'Sečenje pečene pite': 'Cutting a freshly baked pie',
+  'Iz naše pekare': 'From our bakery',
+  'Pogledajte na Instagramu': 'Watch on Instagram',
+  'Pusti snimak: Sečenje pečene pite': 'Play video: Cutting a freshly baked pie',
+  'Pusti snimak: Iz naše pekare': 'Play video: From our bakery',
+  'Sveže pečene pite pekare Boske': 'Freshly baked pies from Boske bakery',
+  'Zamotajte svoju pitu': 'Roll your own pie',
+  'Dodirnite fil i u tepsiju ide još pola kile. Mešajte koliko hoćete, a kiflice ređamo pored.': 'Tap a filling to add another half kilo to the pan. Mix as many as you like. Crescent rolls go on the side.',
+  'Vrste pita i kiflice': 'Kinds of pies and rolls',
+  'Mrsne': 'Savoury',
+  'Posne': 'Lenten',
+  'Slatke': 'Sweet',
+  'Kiflice': 'Rolls',
+  'Sir': 'Cheese',
+  'Sir i spanać': 'Cheese and spinach',
+  'Sir i suvo meso': 'Cheese and cured meat',
+  'Mleveno meso (svinjsko)': 'Minced pork',
+  'Juneće meso': 'Beef',
+  'Pečurke (šampinjoni)': 'Mushrooms (champignon)',
+  'Svež kupus': 'Fresh cabbage',
+  'Krompir': 'Potato',
+  'Tikvica': 'Courgette',
+  'Krem': 'Cream',
+  'Jabuka': 'Apple',
+  'Višnja': 'Sour cherry',
+  'Mak': 'Poppy seed',
+  'Prazne': 'Plain',
+  'Suvo meso i zdenka sir': 'Cured meat and Zdenka cheese',
+  'Topljeni sir i kulen': 'Melted cheese and kulen sausage',
+  'Pikantna domaća kobasica': 'Spicy homemade sausage',
+  'RSD/parče': 'RSD/slice',
+  'RSD/kom': 'RSD/pc',
+  'Pita sa sirom': 'Cheese pie',
+  'Pita sa sirom i spanaćem': 'Cheese and spinach pie',
+  'Pita sa sirom i suvim mesom': 'Cheese and cured meat pie',
+  'Pita sa mlevenim mesom (svinjsko)': 'Minced pork pie',
+  'Pita sa junećim mesom': 'Beef pie',
+  'Pita sa pečurkama': 'Mushroom pie',
+  'Pita sa svežim kupusom': 'Fresh cabbage pie',
+  'Pita sa krompirom': 'Potato pie',
+  'Pita sa tikvicom': 'Courgette pie',
+  'Pita sa kremom': 'Cream pie',
+  'Pita sa jabukom': 'Apple pie',
+  'Pita sa višnjom': 'Sour cherry pie',
+  'Pita sa makom': 'Poppy seed pie',
+  'Prazna kiflica': 'Plain crescent roll',
+  'Kiflica sa sirom': 'Crescent roll with cheese',
+  'Kiflica sa suvim mesom i zdenka sirom': 'Crescent roll with cured meat and Zdenka cheese',
+  'Kiflica sa topljenim sirom i kulenom': 'Crescent roll with melted cheese and kulen sausage',
+  'Kiflica sa pikantnom domaćom kobasicom': 'Crescent roll with spicy homemade sausage',
+  'Kiflica sa kremom': 'Crescent roll with cream',
+  'Vaša porudžbina': 'Your order',
+  'Tepsija je prazna. Dodirnite neki fil iznad.': 'The pan is empty. Tap a filling above.',
+  'Pite ukupno': 'Pies in total',
+  'Međuzbir': 'Subtotal',
+  'Popust na pite': 'Pie discount',
+  'Dostava': 'Delivery',
+  'Ukupno': 'Total',
+  'Podaci za porudžbinu': 'Order details',
+  'Ime': 'Name',
+  'Telefon': 'Phone',
+  'Dostava ili preuzimanje': 'Delivery or pickup',
+  'Lično preuzimanje': 'Pickup',
+  'Adresa za dostavu': 'Delivery address',
+  'Datum': 'Date',
+  'Vreme': 'Time',
+  'Izaberite': 'Select',
+  'Radimo od ponedeljka do subote, 06–14 h.': 'Open Monday to Saturday, 06:00–14:00.',
+  'Napomena (nije obavezno)': 'Note (optional)',
+  'Pregledajte porudžbinu': 'Review your order',
+  'Pregled porudžbine': 'Order summary',
+  'Ovo je demo: porudžbina nije poslata pekari.': 'This is a demo: your order has not been sent to the bakery.',
+  'Podaci nisu ni poslati ni sačuvani. Ako u svom telefonu pošaljete pripremljeni SMS, on zaista stiže na broj pekare.': 'Your details were neither sent nor saved. If you send the prepared text message from your phone, it really does go to the bakery. The message is written in Serbian so the staff can read it.',
+  'Pošalji kao SMS': 'Send as a text',
+  'Izmenite porudžbinu': 'Change your order',
+  'Adresa': 'Address',
+  'Radno vreme': 'Opening hours',
+  'Ponedeljak–subota 06–14 h': 'Monday–Saturday 06:00–14:00',
+  'Nedeljom ne radimo': 'Closed on Sundays',
+  'Prikaži putanju': 'Get directions',
+  'Mapa: pekara Boske, Janka Veselinovića 98, Kragujevac': 'Map: Boske bakery, Janka Veselinovića 98, Kragujevac',
+  'Demo predlog: Weblo Studio': 'Demo proposal: Weblo Studio',
+  'Poruči': 'Order',
+  'Ova stranica je u izradi': 'This page is under construction',
+  'Ovo je demo, pa je za sada gotova samo početna strana. Ostale stranice pravimo posle dogovora.': 'This is a demo, so only the home page is ready for now. We will build the other pages once everything is agreed.',
+  'Nazad na početnu': 'Back to home',
+  'Pozovite pekaru': 'Call the bakery',
+  'Cenovnik je u izradi': 'The price list is under construction',
+  'Stranica O\u00A0nama je u izradi': 'The About us page is under construction',
+  'Galerija je u izradi': 'The gallery is under construction',
+  'Stranica Za\u00A0slavlja je u izradi': 'The Celebrations page is under construction',
+  'Stranica Kontakt je u izradi': 'The Contact page is under construction',
+  'Stranica u izradi': 'Page under construction',
+  'Sarajevske pite Boske, Kragujevac | Ručno pravljene pite i kiflice': 'Sarajevske pite Boske, Kragujevac | Handmade pies and crescent rolls',
+  'Ručno razvijene pite i kiflice u Kragujevcu. Pogledajte cenovnik i poručite unapred. Janka Veselinovića 98, 061/133-11-55.': 'Hand-stretched pies and crescent rolls in Kragujevac. See the prices and order ahead. Janka Veselinovića 98, 061/133-11-55.',
+  'Demo predlog sajta za pekaru Sarajevske pite Boske u Kragujevcu. Ova stranica je u izradi.': 'Demo website proposal for the Sarajevske pite Boske bakery in Kragujevac. This page is under construction.',
+  'Otvoreno do {0} h': 'Open until {0}:00',
+  'Zatvoreno, otvaramo u ponedeljak u {0} h': 'Closed, opening on Monday at {0}:00',
+  'Zatvoreno, otvaramo u {0} h': 'Closed, opening at {0}:00',
+  'Preuzimate u pekari': 'Pick up at the bakery',
+  'Besplatna': 'Free',
+  'Cenu dostave potvrđujemo telefonom': 'We confirm the delivery fee by phone',
+  'Smanji: {0}': 'Less: {0}',
+  'Povećaj: {0}': 'More: {0}',
+  '{0}: uklonjeno.': '{0}: removed.',
+  'Ukupno {0}.': 'Total {0}.',
+  'Uračunato {0}% popusta': '{0}% discount applied',
+  'Dostava je besplatna': 'Delivery is free',
+  'Još {0} kg do besplatne dostave': '{0} kg more for free delivery',
+  'Popust na pite ({0}%)': 'Pie discount ({0}%)',
+  'Preuzimanje': 'Pickup',
+  'U pekari': 'At the bakery',
+  'Lično, u pekari': 'In person, at the bakery',
+  'Termin': 'When',
+  'Napomena': 'Note',
+  'Dodajte bar jednu pitu ili kiflicu.': 'Add at least one pie or roll.',
+  'Upišite ime.': 'Enter your name.',
+  'Upišite broj telefona.': 'Enter your phone number.',
+  'Proverite broj, na primer 061 234 5678.': 'Check the number, for example 061 234 5678.',
+  'Upišite ulicu i broj za dostavu.': 'Enter the street and number for delivery.',
+  'Izaberite datum.': 'Choose a date.',
+  'Taj datum je prošao. Izaberite današnji ili neki naredni dan.': 'That date has passed. Choose today or a later day.',
+  'Nedeljom ne radimo. Izaberite drugi dan.': 'We are closed on Sundays. Choose another day.',
+  'Danas smo završili sa radom. Izaberite drugi dan.': 'We have closed for today. Choose another day.',
+  'Izaberite vreme.': 'Choose a time.',
+  'Radimo od 06 do 14 h.': 'We are open from 06:00 to 14:00.',
+  'To vreme je danas prošlo. Izaberite kasnije.': 'That time has already passed today. Choose a later one.'
+};
 
 (() => {
   'use strict';
@@ -15,9 +182,48 @@ const ZONA = 'Europe/Belgrade';
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const mirno = matchMedia('(prefers-reduced-motion: reduce)');
 
-  const rsd = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ' RSD';
-  const broj = n => String(n).replace('.', ',');
-  const kolicina = (n, jedinica) => broj(n) + (jedinica === 'kg' ? ' kg' : ' kom.');
+  let jezik = 'sr';
+  const t = (tekst, ...vrednosti) => {
+    const s = jezik === 'en' && Object.hasOwn(PREVOD, tekst) ? PREVOD[tekst] : tekst;
+    return s.replace(/\{(\d)\}/g, (_, i) => vrednosti[i]);
+  };
+  function uJeziku(privremeni, radnja) {
+    const pre = jezik;
+    jezik = privremeni;
+    const rezultat = radnja();
+    jezik = pre;
+    return rezultat;
+  }
+
+  const hiljade = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, jezik === 'en' ? ',' : '.');
+  const rsd = n => hiljade(n) + ' RSD';
+  const broj = n => (jezik === 'en' ? String(n) : String(n).replace('.', ','));
+  const kolicina = (n, jedinica) => broj(n) + (jedinica === 'kg' ? ' kg' : jezik === 'en' ? ' pcs' : ' kom.');
+
+  const izvorni = new WeakMap();
+  const ATRIBUTI = ['aria-label', 'alt', 'title'];
+
+  function prevedi(koren) {
+    const hodac = document.createTreeWalker(koren, NodeFilter.SHOW_TEXT);
+    for (let n = hodac.nextNode(); n; n = hodac.nextNode()) {
+      const sr = izvorni.get(n) ?? n.data;
+      const cist = sr.trim();
+      if (!Object.hasOwn(PREVOD, cist)) continue;
+      izvorni.set(n, sr);
+      n.data = sr.replace(cist, () => t(cist));
+    }
+    [koren, ...koren.querySelectorAll('[aria-label], [alt], [title]')].forEach(e => {
+      if (e.id === 'jezik') return;
+      const sacuvano = izvorni.get(e) || {};
+      ATRIBUTI.forEach(a => {
+        const sr = sacuvano[a] ?? e.getAttribute(a);
+        if (!sr || !Object.hasOwn(PREVOD, sr)) return;
+        sacuvano[a] = sr;
+        e.setAttribute(a, t(sr));
+      });
+      izvorni.set(e, sacuvano);
+    });
+  }
   const dvoc = n => String(n).padStart(2, '0');
 
   function sada() {
@@ -70,6 +276,7 @@ const ZONA = 'Europe/Belgrade';
       a.href = okvir.dataset.reel; a.target = '_blank'; a.rel = 'noopener';
       a.textContent = 'Pogledajte na Instagramu';
       okvir.append(a);
+      prevedi(okvir);
     };
     v.addEventListener('error', nema);
     if (v.error || v.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) nema();
@@ -96,6 +303,7 @@ const ZONA = 'Europe/Belgrade';
   matchMedia('(min-width: 1000px)').addEventListener('change', () => postaviMeni(false));
 
   const naslovIzrade = $('#izrada-naslov');
+  let naslovStrane = 'Sarajevske pite Boske, Kragujevac | Ručno pravljene pite i kiflice';
   if (naslovIzrade) {
     const naslovi = {
       'cenovnik': 'Cenovnik je u izradi',
@@ -105,11 +313,50 @@ const ZONA = 'Europe/Belgrade';
       'kontakt': 'Stranica Kontakt je u izradi'
     };
     const strana = new URLSearchParams(location.search).get('strana');
+    naslovStrane = 'Stranica u izradi';
     if (Object.hasOwn(naslovi, strana)) {
-      naslovIzrade.textContent = naslovi[strana];
-      document.title = naslovi[strana] + ' | Sarajevske pite Boske';
+      naslovStrane = naslovi[strana];
+      naslovIzrade.textContent = naslovStrane;
       $(`[data-strana="${strana}"]`).setAttribute('aria-current', 'page');
     }
+  }
+
+  const prekidac = $('#jezik');
+  const opis = $('meta[name="description"]');
+  const opisSr = opis.content;
+  const posleJezika = [];
+
+  function postaviJezik(novi) {
+    const promena = novi !== jezik;
+    jezik = novi;
+    document.documentElement.lang = novi === 'en' ? 'en' : 'sr-Latn';
+    document.title = t(naslovStrane) + (naslovIzrade ? ' | Sarajevske pite Boske' : '');
+    opis.content = t(opisSr);
+    prekidac.lang = novi === 'en' ? 'sr-Latn' : 'en';
+    const poruka = novi === 'en' ? 'Prebaci na srpski' : 'Switch to English';
+    prekidac.setAttribute('aria-label', poruka);
+    prekidac.title = poruka;
+    prevedi(document.body);
+    const h1 = $('.hero__naslov');
+    if (h1 && promena) {
+      h1.replaceChildren(...(novi === 'en' ? NASLOV_EN : NASLOV_SR).split(' ').flatMap((rec, i) => {
+        const s = document.createElement('span');
+        s.className = 'rec';
+        s.style.setProperty('--i', i);
+        s.textContent = rec;
+        return i ? [' ', s] : [s];
+      }));
+    }
+    posleJezika.forEach(radnja => radnja());
+  }
+  prekidac.addEventListener('click', () => {
+    postaviJezik(jezik === 'en' ? 'sr' : 'en');
+    try { localStorage.setItem('jezik', jezik); } catch {}
+  });
+  function pocetniJezik() {
+    let sacuvan = null;
+    try { sacuvan = localStorage.getItem('jezik'); } catch {}
+    postaviJezik(sacuvan === 'en' ? 'en' : 'sr');
   }
 
   const paralaksa = $('[data-paralaksa]');
@@ -164,7 +411,10 @@ const ZONA = 'Europe/Belgrade';
     }, 0.6);
   }
 
-  if (!hero) return;
+  if (!hero) {
+    pocetniJezik();
+    return;
+  }
 
   const status = $('#status');
   function osveziStatus() {
@@ -172,9 +422,9 @@ const ZONA = 'Europe/Belgrade';
     const od = OTVARA_H * 60, doo = ZATVARA_H * 60;
     const otvoreno = dan !== 0 && minuti >= od && minuti < doo;
     let tekst;
-    if (otvoreno) tekst = `Otvoreno do ${ZATVARA_H} h`;
-    else if (dan === 0 || (dan === 6 && minuti >= doo)) tekst = `Zatvoreno, otvaramo u ponedeljak u ${dvoc(OTVARA_H)} h`;
-    else tekst = `Zatvoreno, otvaramo u ${dvoc(OTVARA_H)} h`;
+    if (otvoreno) tekst = t('Otvoreno do {0} h', ZATVARA_H);
+    else if (dan === 0 || (dan === 6 && minuti >= doo)) tekst = t('Zatvoreno, otvaramo u ponedeljak u {0} h', dvoc(OTVARA_H));
+    else tekst = t('Zatvoreno, otvaramo u {0} h', dvoc(OTVARA_H));
     if (status.textContent !== tekst) status.textContent = tekst;
     status.dataset.stanje = otvoreno ? 'otvoreno' : 'zatvoreno';
   }
@@ -266,8 +516,8 @@ const ZONA = 'Europe/Belgrade';
   const forma = $('#forma');
   const nacin = () => forma.elements.nacin.value;
   function tekstDostave(o) {
-    if (nacin() === 'preuzimanje') return 'Preuzimate u pekari';
-    return o.kg >= BESPLATNA_DOSTAVA_KG ? 'Besplatna' : 'Cenu dostave potvrđujemo telefonom';
+    if (nacin() === 'preuzimanje') return t('Preuzimate u pekari');
+    return o.kg >= BESPLATNA_DOSTAVA_KG ? t('Besplatna') : t('Cenu dostave potvrđujemo telefonom');
   }
 
   function napraviRed(p) {
@@ -275,10 +525,7 @@ const ZONA = 'Europe/Belgrade';
     li.className = 'red';
     li.innerHTML = `<span class="red__naziv"></span><span class="red__iznos"></span>
       <span class="red__brojac"><button type="button">−</button><output></output><button type="button">+</button></span>`;
-    $('.red__naziv', li).textContent = p.naziv;
     const [manje, vise] = $$('button', li);
-    manje.setAttribute('aria-label', 'Smanji: ' + p.naziv);
-    vise.setAttribute('aria-label', 'Povećaj: ' + p.naziv);
     manje.addEventListener('click', () => promeni(p.id, -korak(p)));
     vise.addEventListener('click', () => promeni(p.id, korak(p)));
     return li;
@@ -290,7 +537,7 @@ const ZONA = 'Europe/Belgrade';
     if (nova) korpa.set(id, nova); else korpa.delete(id);
     prikazi();
     const o = obracun();
-    $('#najava').textContent = (nova ? `${p.naziv}: ${kolicina(nova, p.jedinica)}.` : `${p.naziv}: uklonjeno.`) + ` Ukupno ${rsd(o.ukupno)}.`;
+    $('#najava').textContent = (nova ? `${t(p.naziv)}: ${kolicina(nova, p.jedinica)}.` : t('{0}: uklonjeno.', t(p.naziv))) + ' ' + t('Ukupno {0}.', rsd(o.ukupno));
     if (za > 0) poskoci();
   }
 
@@ -393,10 +640,15 @@ const ZONA = 'Europe/Belgrade';
       const p = proizvodi.get(id);
       if (!redovi.has(id)) { redovi.set(id, napraviRed(p)); lista.append(redovi.get(id)); }
       const li = redovi.get(id);
+      const [manje, vise] = $$('button', li);
+      $('.red__naziv', li).textContent = t(p.naziv);
+      manje.setAttribute('aria-label', t('Smanji: {0}', t(p.naziv)));
+      vise.setAttribute('aria-label', t('Povećaj: {0}', t(p.naziv)));
       $('output', li).textContent = kolicina(kol, p.jedinica);
       $('.red__iznos', li).textContent = rsd(kol * p.cena);
     });
     proizvodi.forEach((p, id) => {
+      $('data', p.el).textContent = hiljade(p.cena);
       $('[data-kolicina]', p.el).textContent = korpa.has(id) ? kolicina(korpa.get(id), p.jedinica) : '';
     });
 
@@ -407,19 +659,19 @@ const ZONA = 'Europe/Belgrade';
     $('[data-zbir-mini]').parentElement.setAttribute('href', ima ? '#porudzbina-list' : '#porudzbina');
 
     $('#prag-poruka').textContent =
-      o.kg >= POPUST_KG ? `Uračunato ${POPUST_PROCENAT}% popusta`
-      : o.kg >= BESPLATNA_DOSTAVA_KG ? 'Dostava je besplatna'
-      : `Još ${broj(BESPLATNA_DOSTAVA_KG - o.kg)} kg do besplatne dostave`;
+      o.kg >= POPUST_KG ? t('Uračunato {0}% popusta', POPUST_PROCENAT)
+      : o.kg >= BESPLATNA_DOSTAVA_KG ? t('Dostava je besplatna')
+      : t('Još {0} kg do besplatne dostave', broj(BESPLATNA_DOSTAVA_KG - o.kg));
     nacrtajTepsiju(o.kg);
 
     $('#zbir-kg').textContent = broj(o.kg) + ' kg';
     $('#zbir-medju').textContent = rsd(o.medju);
     $('#red-popust').hidden = !o.popust;
-    $('#popust-naziv').textContent = `Popust na pite (${POPUST_PROCENAT}%)`;
+    $('#popust-naziv').textContent = t('Popust na pite ({0}%)', POPUST_PROCENAT);
     $('#zbir-popust').textContent = '−' + rsd(o.popust);
     const preuzima = nacin() === 'preuzimanje';
-    $('#dostava-naziv').textContent = preuzima ? 'Preuzimanje' : 'Dostava';
-    $('#zbir-dostava').textContent = preuzima ? 'U pekari' : tekstDostave(o);
+    $('#dostava-naziv').textContent = t(preuzima ? 'Preuzimanje' : 'Dostava');
+    $('#zbir-dostava').textContent = preuzima ? t('U pekari') : tekstDostave(o);
     $('#zbir-ukupno').textContent = rsd(o.ukupno);
   }
 
@@ -427,9 +679,11 @@ const ZONA = 'Europe/Belgrade';
 
   const polja = forma.elements;
 
+  const greske = {};
   function greska(ime, tekst) {
     const p = $('#greska-' + ime);
-    p.textContent = tekst;
+    greske[ime] = tekst;
+    p.textContent = t(tekst);
     p.hidden = !tekst;
     const polje = polja[ime];
     if (polje) polje.setAttribute('aria-invalid', String(Boolean(tekst)));
@@ -506,24 +760,31 @@ const ZONA = 'Europe/Belgrade';
     prikaziPregled();
   });
 
-  function prikaziPregled() {
+  function sastaviPregled() {
     const o = obracun();
-    const [g, m, d] = polja.datum.value.split('-').map(Number);
+    const iso = polja.datum.value;
+    const [g, m, d] = iso.split('-').map(Number);
     const dani = ['nedelja', 'ponedeljak', 'utorak', 'sreda', 'četvrtak', 'petak', 'subota'];
-    const termin = `${dani[danUNedelji(polja.datum.value)]}, ${d}. ${m}. ${g}. u ${polja.vreme.value}`;
+    const termin = jezik === 'en'
+      ? new Date(iso + 'T12:00:00Z').toLocaleDateString('en-GB', { timeZone: 'UTC', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) + ' at ' + polja.vreme.value
+      : `${dani[danUNedelji(iso)]}, ${d}. ${m}. ${g}. u ${polja.vreme.value}`;
     const stavke = [...korpa].map(([id, kol]) => {
       const p = proizvodi.get(id);
-      return { tekst: `${p.naziv}, ${kolicina(kol, p.jedinica)}`, iznos: rsd(kol * p.cena) };
+      return { tekst: `${t(p.naziv)}, ${kolicina(kol, p.jedinica)}`, iznos: rsd(kol * p.cena) };
     });
 
     const podaci = [];
-    if (o.popust) podaci.push([`Popust na pite (${POPUST_PROCENAT}%)`, '−' + rsd(o.popust)]);
-    podaci.push(['Ukupno', rsd(o.ukupno)]);
-    if (nacin() === 'dostava') podaci.push(['Dostava', tekstDostave(o)], ['Adresa', polja.adresa.value.trim()]);
-    else podaci.push(['Preuzimanje', 'Lično, u pekari']);
-    podaci.push(['Termin', termin], ['Ime', polja.ime.value.trim()], ['Telefon', polja.telefon.value.trim()]);
-    if (polja.napomena.value.trim()) podaci.push(['Napomena', polja.napomena.value.trim()]);
+    if (o.popust) podaci.push([t('Popust na pite ({0}%)', POPUST_PROCENAT), '−' + rsd(o.popust)]);
+    podaci.push([t('Ukupno'), rsd(o.ukupno)]);
+    if (nacin() === 'dostava') podaci.push([t('Dostava'), tekstDostave(o)], [t('Adresa'), polja.adresa.value.trim()]);
+    else podaci.push([t('Preuzimanje'), t('Lično, u pekari')]);
+    podaci.push([t('Termin'), termin], [t('Ime'), polja.ime.value.trim()], [t('Telefon'), polja.telefon.value.trim()]);
+    if (polja.napomena.value.trim()) podaci.push([t('Napomena'), polja.napomena.value.trim()]);
+    return { stavke, podaci };
+  }
 
+  function popuniPregled() {
+    const { stavke, podaci } = sastaviPregled();
     $('#pregled-stavke').replaceChildren(...stavke.map(s => {
       const li = document.createElement('li');
       li.append(el('span', s.tekst), el('span', s.iznos));
@@ -532,14 +793,18 @@ const ZONA = 'Europe/Belgrade';
     $('#pregled-podaci').replaceChildren(...podaci.map(([k, v]) => {
       const div = document.createElement('div');
       div.append(el('dt', k), el('dd', v));
-      if (k === 'Ukupno') div.className = 'je-ukupno';
+      if (k === t('Ukupno')) div.className = 'je-ukupno';
       return div;
     }));
 
-    const sms = ['Porudžbina za pekaru Boske', ...stavke.map(s => `${s.tekst}: ${s.iznos}`),
-      ...podaci.map(([k, v]) => `${k}: ${v}`)].join('\n');
+    const zaPekaru = uJeziku('sr', sastaviPregled);
+    const sms = ['Porudžbina za pekaru Boske', ...zaPekaru.stavke.map(s => `${s.tekst}: ${s.iznos}`),
+      ...zaPekaru.podaci.map(([k, v]) => `${k}: ${v}`)].join('\n');
     $('#sms').href = `sms:${TELEFON}?&body=${encodeURIComponent(sms)}`;
+  }
 
+  function prikaziPregled() {
+    popuniPregled();
     $('#porudzbina-list').hidden = true;
     $('#pregled').hidden = false;
     $('#porudzbina').scrollIntoView();
@@ -555,4 +820,11 @@ const ZONA = 'Europe/Belgrade';
   });
 
   uskladiNacin();
+
+  posleJezika.push(osveziStatus, prikazi, () => {
+    Object.entries(greske).forEach(([ime, tekst]) => { $('#greska-' + ime).textContent = t(tekst); });
+    $('#najava').textContent = '';
+    if (!$('#pregled').hidden) popuniPregled();
+  });
+  pocetniJezik();
 })();
