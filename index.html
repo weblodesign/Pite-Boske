@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Sarajevske pite Boske, Kragujevac | Ručno pravljene pite i kiflice</title>
   <meta name="description" content="Ručno razvijene pite i kiflice u Kragujevcu. Pogledajte cenovnik i poručite unapred. Janka Veselinovića 98, 061/133-11-55.">
-  <!-- Demo: ne sme na Google pre dogovora sa vlasnikom. Ukloniti tek kada sajt postane zvaničan. -->
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#14100D">
   <meta name="format-detection" content="telephone=no">
@@ -14,8 +13,6 @@
   <meta property="og:site_name" content="Sarajevske pite Boske">
   <meta property="og:title" content="Sarajevske pite Boske, Kragujevac | Ručno pravljene pite i kiflice">
   <meta property="og:description" content="Ručno razvijene pite i kiflice u Kragujevcu. Pogledajte cenovnik i poručite unapred. Janka Veselinovića 98, 061/133-11-55.">
-  <!-- Posle postavljanja na domen dodati punu adresu slike:
-  <meta property="og:image" content="https://DOMEN/img/hero-pite.jpg"> -->
   <link rel="preload" href="fonts/lora-latin.woff2" as="font" type="font/woff2" crossorigin>
   <script type="application/ld+json">
   {
@@ -45,7 +42,6 @@
   </script>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%237A1518'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='20' font-weight='700' text-anchor='middle' fill='%23FBF1DC'%3EB%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css">
-  <!-- Klasa „js“ uključuje animacije i tabove. Bez nje je sav sadržaj odmah vidljiv. -->
   <script>document.documentElement.classList.add('js')</script>
   <script src="script.js" defer onerror="document.documentElement.classList.remove('js')"></script>
 </head>
@@ -72,7 +68,6 @@
 
   <header class="zaglavlje" id="zaglavlje">
     <div class="zaglavlje__red omot">
-      <!-- Kada stigne originalni logo, zameniti tekst slikom: <img src="img/logo-boske.svg" alt="Sarajevske pite Boske" width="…" height="…"> -->
       <a class="logo" href="index.html"><span class="logo__malo">Sarajevske pite</span> <span class="logo__veliko">Boske</span></a>
       <nav class="meni" id="meni" aria-label="Glavni meni">
         <ul>
@@ -93,10 +88,9 @@
 
   <main id="sadrzaj">
 
-    <!-- 2. HERO -->
     <section class="hero" id="hero">
       <div class="hero__slika" data-paralaksa>
-        <div class="slika slika--hero" data-fajl="hero-pite.jpg" data-dim="1920 × 1280">
+        <div class="slika slika--hero">
           <img src="img/hero-pite.jpg" width="1920" height="1280" alt="Sveže pečene pite pekare Boske" fetchpriority="high">
         </div>
       </div>
@@ -112,12 +106,10 @@
       </div>
     </section>
 
-    <!-- Beskonačna traka: ukras, svi nazivi postoje i u cenovniku -->
     <div class="klizac" aria-hidden="true">
       <div class="klizac__red "><span class="klizac__grupa"><span>sir</span><span>krompir</span><span>juneće meso</span><span>višnja</span><span>mak</span><span>sir i spanać</span><span>pečurke</span><span>jabuka</span><span>sir i suvo meso</span><span>svež kupus</span><span>krem</span><span>mleveno meso</span><span>tikvica</span></span><span class="klizac__grupa"><span>sir</span><span>krompir</span><span>juneće meso</span><span>višnja</span><span>mak</span><span>sir i spanać</span><span>pečurke</span><span>jabuka</span><span>sir i suvo meso</span><span>svež kupus</span><span>krem</span><span>mleveno meso</span><span>tikvica</span></span></div>
     </div>
 
-    <!-- 3. BROJKE -->
     <section class="brojke" aria-label="Ponuda u brojkama">
       <ul class="brojke__red omot">
         <li><strong class="broj" data-broj="13">13</strong> <span>vrsta pita</span></li>
@@ -126,7 +118,6 @@
       </ul>
     </section>
 
-    <!-- SNIMCI: uspravni video fajlovi idu u folder video/ -->
     <section class="snimci" id="snimci" aria-labelledby="snimci-naslov">
       <div class="omot snimci__mreza">
         <div class="snimci__tekst">
@@ -137,13 +128,13 @@
         </div>
         <div class="snimci__par">
           <figure class="snimak ">
-            <div class="snimak__okvir" data-folder="video" data-fajl="secenje-pite.mp4" data-dim="1080 × 1920" data-reel="https://www.instagram.com/reel/Dhd8-MgufVD/">
+            <div class="snimak__okvir" data-reel="https://www.instagram.com/reel/Dhd8-MgufVD/">
               <video src="video/secenje-pite.mp4#t=0.1" width="1080" height="1920" preload="metadata" controls playsinline aria-label="Sečenje pečene pite"></video>
             </div>
             <figcaption>Sečenje pečene pite</figcaption>
           </figure>
           <figure class="snimak snimak--nize">
-            <div class="snimak__okvir" data-folder="video" data-fajl="iz-pekare.mp4" data-dim="1080 × 1920" data-reel="https://www.instagram.com/reel/DhTT-i0ODjq/">
+            <div class="snimak__okvir" data-reel="https://www.instagram.com/reel/DhTT-i0ODjq/">
               <video src="video/iz-pekare.mp4#t=0.1" width="1080" height="1920" preload="metadata" controls playsinline aria-label="Iz naše pekare"></video>
             </div>
             <figcaption>Iz naše pekare</figcaption>
@@ -154,7 +145,6 @@
 
     <div class="ornament" aria-hidden="true"></div>
 
-    <!-- 4. ZAMOTAJTE SVOJU PITU + PORUDŽBINA. Cena fila se menja u value="…" i u ispisanom broju. -->
     <section class="sekcija porudzbina" id="porudzbina" aria-labelledby="porudzbina-naslov">
       <div class="omot">
         <div class="motanje">
@@ -392,16 +382,6 @@
       </div>
     </section>
 
-    <!-- RECENZIJE: mesto za kasnije. Dodati samo prave utiske, uz ime gosta i izvor.
-    <section class="sekcija recenzije" id="recenzije" aria-labelledby="recenzije-naslov">
-      <div class="omot">
-        <h2 id="recenzije-naslov">Šta kažu gosti</h2>
-        <blockquote><p>Tekst recenzije</p><footer>Ime gosta, izvor</footer></blockquote>
-      </div>
-    </section>
-    -->
-
-    <!-- 5. KONTAKT -->
     <section class="sekcija kontakt" id="kontakt" aria-labelledby="kontakt-naslov">
       <div class="omot kontakt__mreza">
         <div>
